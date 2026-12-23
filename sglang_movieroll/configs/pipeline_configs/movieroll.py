@@ -77,7 +77,7 @@ GLYPH_QUOTE_PATTERN = r"\"(.*?)\"|“(.*?)”"
 
 def extract_glyph_texts(prompt: str) -> List[str]:
     """The quoted strings of ``prompt`` in order; repeats are dropped when there is more than one."""
-    matches = re.findall(GLYPH_QUOTE_PATTERN, prompt)
+    matches = re.findall(GLYPH_QUOTE_PATTERN, prompt, flags=re.DOTALL)
     texts = [m[0] or m[1] for m in matches]
     return list(dict.fromkeys(texts)) if len(texts) > 1 else texts
 
